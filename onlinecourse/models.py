@@ -85,6 +85,10 @@ class Question(models.Model):
     content = models.CharField(max_length=200)
     grade = models.IntegerField(default=50)
 
+    @property
+    def question_text(self):
+        return self.content
+
     def __str__(self):
         return "Question: " + self.content
 
@@ -101,7 +105,17 @@ class Choice(models.Model):
     content = models.CharField(max_length=200)
     is_correct = models.BooleanField(default=False)
 
+    @property
+    def choice_text(self):
+        return self.content
+
+    def __str__(self):
+        return self.content
+
 
 class Submission(models.Model):
     enrollment = models.ForeignKey(Enrollment, on_delete=models.CASCADE)
     choices = models.ManyToManyField(Choice)
+
+    def __str__(self):
+        return f"Submission {self.id} - {self.enrollment}"
